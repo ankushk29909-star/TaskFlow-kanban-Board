@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Collaborative Sprint &amp; Kanban Workspace</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===================== Header ===================== -->
+  <header class="app-header">
+    <div class="brand">
+      <h1 class="app-name">TaskFlow</h1>
+      <p class="app-tagline">Collaborative Sprint &amp; Kanban Workspace</p>
+    </div>
+
+    <!-- Static Add Task form: Week 1 only, does not add tasks yet -->
+    <form class="add-task-form" id="add-task-form" aria-label="Add a new task">
+      <div class="form-field">
+        <label class="field-label" for="task-title-input">Task title</label>
+        <input
+          class="text-input"
+          type="text"
+          id="task-title-input"
+          name="taskTitle"
+          placeholder="e.g. Design the login page"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="form-field">
+        <label class="field-label" for="task-priority-select">Priority</label>
+        <select class="priority-select" id="task-priority-select" name="taskPriority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+
+      <button class="add-task-button" type="button" id="add-task-button">Add Task</button>
+    </form>
+  </header>
+
+  <!-- ===================== Kanban Board ===================== -->
+  <main class="board-wrapper">
+    <section class="board" aria-label="Kanban board">
+
+      <!-- Column 1: To Do -->
+      <section class="column column-todo" aria-labelledby="todo-heading">
+        <header class="column-header">
+          <h2 class="column-title" id="todo-heading">
+            To Do <span class="task-count" data-count="todo">(3)</span>
+          </h2>
+        </header>
+
+        <div class="task-list" data-column="todo">
+          <article class="task-card">
+            <h3 class="task-title">Design the landing page hero section</h3>
+            <div class="task-meta">
+              <span class="priority-label priority-high">High</span>
+              <span class="due-date">Due: 22 Dec 2026</span>
+            </div>
+          </article>
+
+          <article class="task-card">
+            <h3 class="task-title">Write onboarding copy for new users</h3>
+            <div class="task-meta">
+              <span class="priority-label priority-medium">Medium</span>
+              <span class="due-date">Due: 24 Dec 2026</span>
+            </div>
+          </article>
+
+          <article class="task-card">
+            <h3 class="task-title">Collect sample tasks from the team</h3>
+            <div class="task-meta">
+              <span class="priority-label priority-low">Low</span>
+              <span class="due-date">Due: 30 Dec 2026</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Column 2: In Progress -->
+      <section class="column column-progress" aria-labelledby="progress-heading">
+        <header class="column-header">
+          <h2 class="column-title" id="progress-heading">
+            In Progress <span class="task-count" data-count="progress">(2)</span>
+          </h2>
+        </header>
+
+        <div class="task-list" data-column="progress">
+          <article class="task-card">
+            <h3 class="task-title">Build the responsive Kanban board layout</h3>
+            <div class="task-meta">
+              <span class="priority-label priority-high">High</span>
+              <span class="due-date">Due: 20 Dec 2026</span>
+            </div>
+          </article>
+
+          <article class="task-card">
+            <h3 class="task-title">Pick a colour palette for priority labels</h3>
+            <div class="task-meta">
+              <span class="priority-label priority-medium">Medium</span>
+              <span class="due-date">Due: 23 Dec 2026</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Column 3: Done -->
+      <section class="column column-done" aria-labelledby="done-heading">
+        <header class="column-header">
+          <h2 class="column-title" id="done-heading">
+            Done <span class="task-count" data-count="done">(1)</span>
+          </h2>
+        </header>
+
+        <div class="task-list" data-column="done">
+          <article class="task-card">
+            <h3 class="task-title">Set up the project folder and Git repository</h3>
+            <div class="task-meta">
+              <span class="priority-label priority-low">Low</span>
+              <span class="due-date">Due: 18 Dec 2026</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,348 @@
+/* =========================================================
+   TaskFlow — Week 1 Styles
+   A clean, modern Kanban board layout using CSS Grid.
+   ========================================================= */
+
+/* ---------- 1. Design tokens (CSS variables) ---------- */
+:root {
+  /* Page colours */
+  --color-page-bg: #f4f6fb;
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+
+  /* Brand / accent colours */
+  --color-brand: #4f46e5;
+  --color-brand-dark: #4338ca;
+  --color-brand-soft: #eef2ff;
+
+  /* Priority colours */
+  --priority-high-bg: #fee2e2;
+  --priority-high-text: #b91c1c;
+  --priority-high-border: #fca5a5;
+
+  --priority-medium-bg: #fef3c7;
+  --priority-medium-text: #b45309;
+  --priority-medium-border: #fcd34d;
+
+  --priority-low-bg: #dcfce7;
+  --priority-low-text: #15803d;
+  --priority-low-border: #86efac;
+
+  /* Column accent colours */
+  --column-todo-accent: #64748b;
+  --column-progress-accent: #4f46e5;
+  --column-done-accent: #16a34a;
+
+  /* Spacing, radius and shadows */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+
+  /* Typography */
+  --font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ---------- 2. Base reset & page defaults ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-page-bg);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* ---------- 3. Header ---------- */
+.app-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-xl);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.app-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-brand);
+}
+
+.app-tagline {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 4. Add Task form ---------- */
+.add-task-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-sm);
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.field-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.text-input,
+.priority-select {
+  height: 40px;
+  padding: 0 var(--space-sm);
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.text-input {
+  width: 240px;
+}
+
+.text-input::placeholder {
+  color: #94a3b8;
+}
+
+.text-input:focus,
+.priority-select:focus {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 1px;
+  border-color: var(--color-brand);
+}
+
+.add-task-button {
+  height: 40px;
+  padding: 0 var(--space-md);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--color-brand);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.15s ease, transform 0.1s ease;
+}
+
+.add-task-button:hover {
+  background-color: var(--color-brand-dark);
+}
+
+.add-task-button:active {
+  transform: translateY(1px);
+}
+
+.add-task-button:focus-visible {
+  outline: 2px solid var(--color-brand-dark);
+  outline-offset: 2px;
+}
+
+/* ---------- 5. Board layout (CSS Grid) ---------- */
+.board-wrapper {
+  padding: var(--space-xl);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ---------- 6. Columns ---------- */
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-height: 420px;
+  padding: var(--space-md);
+  background-color: #eef1f7;
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--column-todo-accent);
+  border-radius: var(--radius-lg);
+}
+
+.column-progress {
+  border-top-color: var(--column-progress-accent);
+}
+
+.column-done {
+  border-top-color: var(--column-done-accent);
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.column-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.task-count {
+  margin-left: var(--space-xs);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 7. Task list & task cards ---------- */
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  flex: 1;
+}
+
+.task-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.task-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.task-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-text);
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+/* ---------- 8. Priority labels ---------- */
+.priority-label {
+  display: inline-block;
+  padding: 2px var(--space-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+}
+
+.priority-high {
+  color: var(--priority-high-text);
+  background-color: var(--priority-high-bg);
+  border-color: var(--priority-high-border);
+}
+
+.priority-medium {
+  color: var(--priority-medium-text);
+  background-color: var(--priority-medium-bg);
+  border-color: var(--priority-medium-border);
+}
+
+.priority-low {
+  color: var(--priority-low-text);
+  background-color: var(--priority-low-bg);
+  border-color: var(--priority-low-border);
+}
+
+/* ---------- 9. Due date ---------- */
+.due-date {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- 10. Responsive layout ---------- */
+/* Stack the three columns on screens narrower than 700px */
+@media (max-width: 700px) {
+  .app-header {
+    padding: var(--space-md);
+  }
+
+  .board-wrapper {
+    padding: var(--space-md);
+  }
+
+  .board {
+    grid-template-columns: 1fr;
+  }
+
+  .column {
+    min-height: 200px;
+  }
+
+  .add-task-form {
+    width: 100%;
+  }
+
+  .form-field {
+    flex: 1 1 140px;
+  }
+
+  .text-input {
+    width: 100%;
+  }
+}
