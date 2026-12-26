@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Collaborative Sprint &amp; Kanban Workspace</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ===================== Header ===================== -->
+  <header class="app-header">
+    <div class="brand">
+      <h1 class="app-name">TaskFlow</h1>
+      <p class="app-tagline">Collaborative Sprint &amp; Kanban Workspace</p>
+    </div>
+
+    <!-- Add Task form: handled by script.js (Week 2) -->
+    <form class="add-task-form" id="add-task-form" aria-label="Add a new task">
+      <div class="form-field">
+        <label class="field-label" for="task-title-input">Task title</label>
+        <input
+          class="text-input"
+          type="text"
+          id="task-title-input"
+          name="taskTitle"
+          placeholder="e.g. Design the login page"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="form-field">
+        <label class="field-label" for="task-priority-select">Priority</label>
+        <select class="priority-select" id="task-priority-select" name="taskPriority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+      </div>
+
+      <button class="add-task-button" type="submit" id="add-task-button">Add Task</button>
+    </form>
+  </header>
+
+  <!-- ===================== Kanban Board ===================== -->
+  <main class="board-wrapper">
+    <section class="board" aria-label="Kanban board">
+
+      <!-- Column 1: To Do -->
+      <section class="column column-todo" aria-labelledby="todo-heading">
+        <header class="column-header">
+          <h2 class="column-title" id="todo-heading">
+            To Do <span class="task-count" data-count="todo">(0)</span>
+          </h2>
+        </header>
+
+        <div class="task-list" data-column="todo">
+        </div>
+      </section>
+
+      <!-- Column 2: In Progress -->
+      <section class="column column-progress" aria-labelledby="progress-heading">
+        <header class="column-header">
+          <h2 class="column-title" id="progress-heading">
+            In Progress <span class="task-count" data-count="progress">(0)</span>
+          </h2>
+        </header>
+
+        <div class="task-list" data-column="progress">
+        </div>
+      </section>
+
+      <!-- Column 3: Done -->
+      <section class="column column-done" aria-labelledby="done-heading">
+        <header class="column-header">
+          <h2 class="column-title" id="done-heading">
+            Done <span class="task-count" data-count="done">(0)</span>
+          </h2>
+        </header>
+
+        <div class="task-list" data-column="done">
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+  </html>
